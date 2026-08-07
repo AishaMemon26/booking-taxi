@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+:root {
+  --paper: #ffffff;
+  --cream: #faf7f0;
+  --ink: #1a1712;
+  --ink-soft: #746c5d;
+  --gold: #bf9b30;
+  --gold-strong: #a3801f;
+  --gold-pale: #f6eeda;
+  --charcoal: #17140f;
+  --line: #e7e0d1;
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-strong: var(--gold-strong);
+  --color-gold-pale: var(--gold-pale);
+  --color-charcoal: var(--charcoal);
+  --color-line: var(--line);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-sm: calc(var(--radius) - 0.375rem);
+}
+
+body {
+  background: var(--paper);
+}
+
+::selection {
+  background: var(--gold-pale);
+  color: var(--ink);
+}
+
+/* Visible keyboard focus everywhere — no silent default outline removal */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
